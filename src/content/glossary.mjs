@@ -40,4 +40,15 @@ export const GLOSSARY = [
   ['Training data', 'The text, images and other material a model learned from. It shapes what the model knows and where it can be wrong.'],
   ['Vector database', 'A database built to store embeddings and find items by similarity of meaning. Common in retrieval systems.'],
   ['Zero-shot prompting', 'Asking a model to do a task with instructions only and no examples.'],
+  ['ADR (architecture decision record)', 'A short document that records an architectural decision, the options considered and the consequences, so future teams know why it was made.'],
+  ['C4 model', 'A way to draw software architecture at four zoom levels: context, containers, components and code.'],
+  ['CI/CD', 'Continuous integration and continuous delivery: automated building, testing and releasing of software.'],
+  ['Cron', 'A standard way to describe a repeating schedule, such as “7:00 on weekdays”, used by many schedulers.'],
+  ['Event-driven', 'A design where work starts when something happens, such as a message, webhook or file arriving, instead of on a fixed timer.'],
+  ['Idempotent', 'Safe to run more than once with the same result. Essential for automations that may retry or receive duplicate events.'],
+  ['Quality attribute', 'A property such as performance, availability, security, cost or operability that shapes architectural choices.'],
+  ['Scheduled agent', 'An AI task that runs automatically at set times, does a bounded job and reports the result.'],
+  ['STRIDE', 'A threat-modeling checklist: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.'],
+  ['Threat modeling', 'Systematically asking what can go wrong with a design, who might attack it and how to reduce the risk.'],
+  ['Webhook', 'A message one service sends to a web address when something happens, commonly used to trigger automations.']
 ].map(([term, def]) => ({ term, def }));
