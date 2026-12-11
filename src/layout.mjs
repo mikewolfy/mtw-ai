@@ -23,7 +23,9 @@ export const NAV = [
       { label: 'Foundations', path: 'guides', hash: 'start', desc: 'Prompting and getting started' },
       { label: 'Personal life', path: 'guides', hash: 'personal', desc: 'Planning, learning, money, home' },
       { label: 'Work & business', path: 'guides', hash: 'business', desc: 'Email, meetings, teams, policy' },
-      { label: 'Builders & developers', path: 'guides', hash: 'dev', desc: 'Coding, context, agents' },
+      { label: 'Software development', path: 'guides', hash: 'dev', desc: 'Design, code, test, release' },
+      { label: 'Architecture', path: 'guides', hash: 'arch', desc: 'Decisions, diagrams, AI systems' },
+      { label: 'Automation & agents', path: 'guides', hash: 'auto', desc: 'Scheduled and event-driven work' },
       { label: 'Safety & ethics', path: 'guides', hash: 'safety', desc: 'Privacy, accuracy, kids' },
     ],
   },
@@ -96,7 +98,7 @@ function footer(root) {
       </div>
       <div>
         <h4>Guides</h4>
-        <ul>${a('start', 'Start here')}${a('guides', 'Foundations', 'start')}${a('guides', 'Personal life', 'personal')}${a('guides', 'Work & business', 'business')}${a('guides', 'Builders & developers', 'dev')}${a('guides', 'Safety & ethics', 'safety')}</ul>
+        <ul>${a('start', 'Start here')}${a('guides', 'Foundations', 'start')}${a('guides', 'Personal life', 'personal')}${a('guides', 'Work & business', 'business')}${a('guides', 'Software development', 'dev')}${a('guides', 'Architecture', 'arch')}${a('guides', 'Automation & agents', 'auto')}${a('guides', 'Safety & ethics', 'safety')}</ul>
       </div>
       <div>
         <h4>Tools</h4>

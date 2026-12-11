@@ -1,3 +1,4 @@
+import { GUIDES_EXTRA } from './guides-extra.mjs';
 // Guides. Text fields may contain simple inline HTML (<strong>, <em>, <a>, <code>).
 const p = (t) => ({ t: 'p', v: t });
 const h = (t) => ({ t: 'h', v: t });
@@ -11,11 +12,13 @@ export const GUIDE_AREAS = [
   { id: 'start', title: 'Foundations', blurb: 'The core skills behind every good AI result: what the tools are, how to ask well, and how to improve weak answers.' },
   { id: 'personal', title: 'Personal life', blurb: 'Use AI to plan your week, learn faster, write better, decide with clarity, and run your home and career.' },
   { id: 'business', title: 'Work & business', blurb: 'Email, meetings, research, documents, sales, support, data, and rolling AI out across a team.' },
-  { id: 'dev', title: 'Builders & developers', blurb: 'Coding with AI, giving models the right context, and working with agents and tools.' },
+  { id: 'dev', title: 'Software development', blurb: 'AI across the software lifecycle: requirements, design, coding, testing, review, release and operations.' },
+  { id: 'arch', title: 'Architecture', blurb: 'Using AI for architecture work: options, decisions, diagrams, threat models, modernization, and designing AI-enabled systems.' },
+  { id: 'auto', title: 'Automation & agents', blurb: 'Make work happen without kicking it off: scheduled agents, event-driven agents, recipes and guardrails.' },
   { id: 'safety', title: 'Safety & ethics', blurb: 'Protect privacy, catch mistakes, respect copyright and fairness, and guide kids.' },
 ];
 
-export const GUIDES = [
+const BASE_GUIDES = [
   // ---------- Foundations ----------
   {
     slug: 'what-ai-assistants-are', area: 'start', title: 'What AI assistants are (and are not)', time: 6,
@@ -357,4 +360,5 @@ export const GUIDES = [
   },
 ];
 
+export const GUIDES = [...BASE_GUIDES, ...GUIDES_EXTRA];
 export const guideHref = (g) => `guides/${g.slug}`;

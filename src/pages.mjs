@@ -80,6 +80,11 @@ export function buildPages() {
     <a class="card card-link" href="./guides/#personal"><h3>For your personal life</h3><p>Plan your week, learn faster, write better, manage money wisely, and make decisions with clarity.</p><span class="more">Personal guides →</span></a>
     <a class="card card-link" href="./guides/#business"><h3>For your work and business</h3><p>Email, meetings, research, documentation, sales, support, and rolling AI out across a team.</p><span class="more">Business guides →</span></a>
   </div>
+  <div><h2>For builders, architects and automators</h2><div class="grid cols-3">
+    <a class="card card-link" href="./guides/#dev"><h3>Software development</h3><p>Use AI across the lifecycle to speed up design, development, testing, review and operations.</p><span class="more">Development guides →</span></a>
+    <a class="card card-link" href="./guides/#arch"><h3>Architecture</h3><p>Explore options, record decisions, draw diagrams, model threats and design AI-enabled systems.</p><span class="more">Architecture guides →</span></a>
+    <a class="card card-link" href="./guides/#auto"><h3>Automation &amp; agents</h3><p>Scheduled and event-driven agents that do the work without anyone kicking them off.</p><span class="more">Automation guides →</span></a>
+  </div></div>
   <div><h2>Free tools</h2><div class="grid cols-3">${toolCards('./')}</div></div>
   <div><h2>Popular guides</h2><div class="grid cols-3">${['prompting-basics', 'first-week-plan', 'privacy-and-security', 'meetings', 'team-rollout', 'accuracy-and-hallucinations'].map((s) => guideCard(GUIDES.find((g) => g.slug === s), './')).join('')}</div></div>
   <div class="card"><h2 class="card-title">Two ground rules</h2><ul class="checklist"><li><strong>You stay accountable.</strong> Review and verify anything that matters before it leaves your hands.</li><li><strong>Protect sensitive information.</strong> Keep secrets, personal data and confidential material out of tools you have not vetted.</li></ul></div>
@@ -96,8 +101,12 @@ export function buildPages() {
 <ol><li>Read <a href="../guides/what-ai-assistants-are/">What AI assistants are (and are not)</a>.</li><li>Learn <a href="../guides/prompting-basics/">the five-part prompt</a>.</li><li>Follow the <a href="../guides/first-week-plan/">first-week plan</a>.</li><li>Skim <a href="../guides/privacy-and-security/">privacy and security basics</a> before sharing anything sensitive.</li></ol>
 <h2>If you want results at work</h2>
 <ol><li><a href="../guides/email-and-communication/">Email and communication</a> and <a href="../guides/meetings/">Meetings</a> are quick wins.</li><li>Pick ideas with the <a href="../tools/use-case-prioritizer/">use-case prioritizer</a>.</li><li>Estimate value with the <a href="../tools/ai-roi-calculator/">time-savings calculator</a>.</li><li>Plan the <a href="../guides/team-rollout/">30-60-90 rollout</a> and draft a <a href="../tools/ai-policy-generator/">policy</a>.</li></ol>
-<h2>If you build things</h2>
-<ol><li><a href="../guides/ai-coding-workflow/">An AI coding workflow that holds up</a></li><li><a href="../guides/context-engineering/">Context engineering</a></li><li><a href="../guides/agents-tools-mcp/">Agents, tools and MCP</a></li></ol>
+<h2>If you build software</h2>
+<ol><li><a href="../guides/ai-across-the-sdlc/">AI across the software development lifecycle</a></li><li><a href="../guides/ai-coding-workflow/">An AI coding workflow that holds up</a></li><li><a href="../guides/ai-testing/">Testing with AI</a></li><li><a href="../guides/context-engineering/">Context engineering</a></li></ol>
+<h2>If you are an architect</h2>
+<ol><li><a href="../guides/ai-for-architects/">AI for architects</a></li><li><a href="../guides/architecture-decision-records/">Architecture decision records</a></li><li><a href="../guides/trade-off-analysis-with-ai/">Trade-off analysis</a></li><li><a href="../guides/architecting-ai-systems/">Architecting AI-enabled systems</a></li></ol>
+<h2>If you want work to happen without you</h2>
+<ol><li><a href="../guides/automation-with-ai-agents/">Automating work with AI agents</a></li><li><a href="../guides/scheduled-ai-agents/">Scheduled agents</a></li><li><a href="../guides/event-driven-agents/">Event-driven agents</a></li><li><a href="../guides/automation-guardrails/">Guardrails for unattended agents</a></li></ol>
 <h2>Measure where you are</h2>
 <p>Michael Wolfgang’s site has <a href="https://michaelwolfgang.com/developer/ai-maturity/" target="_blank" rel="noopener noreferrer">AI maturity assessments</a> for individuals and teams.</p>
 ${NOTE}</div>`,
@@ -106,7 +115,7 @@ ${NOTE}</div>`,
   // ---------- Guides index ----------
   pages.push({
     path: 'guides', title: 'Guides', description: 'Practical AI guides for personal life, work, builders and safety.',
-    body: `${pageHead({ title: 'Guides', eyebrow: 'Learn', lede: `${GUIDES.length} practical guides in five areas.`, crumbs: [{ label: 'Home', href: '../' }, { label: 'Guides' }] })}
+    body: `${pageHead({ title: 'Guides', eyebrow: 'Learn', lede: `${GUIDES.length} practical guides in ${GUIDE_AREAS.length} areas.`, crumbs: [{ label: 'Home', href: '../' }, { label: 'Guides' }] })}
 <div class="wrap section stack">${GUIDE_AREAS.map((a) => `<section id="${a.id}"><h2>${esc(a.title)}</h2><p class="muted">${esc(a.blurb)}</p><div class="grid cols-3">${GUIDES.filter((g) => g.area === a.id).map((g) => guideCard(g, '../')).join('')}</div></section>`).join('')}${NOTE}</div>`,
   });
 
