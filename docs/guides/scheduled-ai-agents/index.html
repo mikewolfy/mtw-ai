@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduled agents: regular work on a timer — MTW AI</title>
+<meta name="description" content="How to run AI tasks on a schedule with no human to start them, and how to design them to be reliable.">
+<meta name="theme-color" content="#0e7490">
+<meta property="og:title" content="Scheduled agents: regular work on a timer — MTW AI">
+<meta property="og:description" content="How to run AI tasks on a schedule with no human to start them, and how to design them to be reliable.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">AI</span>MTW AI</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="../../">Home</a>
+      <a href="../../start/">Start here</a>
+      <div class="nav-group">
+        <button class="nav-btn" type="button" aria-haspopup="true" aria-expanded="false">Guides</button>
+        <div class="menu"><div class="menu-title">Guides</div><a href="../../guides/">All guides<small>Every guide in one place</small></a><a href="../../guides/#start">Foundations<small>Prompting and getting started</small></a><a href="../../guides/#personal">Personal life<small>Planning, learning, money, home</small></a><a href="../../guides/#business">Work &amp; business<small>Email, meetings, teams, policy</small></a><a href="../../guides/#dev">Software development<small>Design, code, test, release</small></a><a href="../../guides/#arch">Architecture<small>Decisions, diagrams, AI systems</small></a><a href="../../guides/#auto">Automation &amp; agents<small>Scheduled and event-driven work</small></a><a href="../../guides/#safety">Safety &amp; ethics<small>Privacy, accuracy, kids</small></a></div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-btn" type="button" aria-haspopup="true" aria-expanded="false">Tools</button>
+        <div class="menu"><div class="menu-title">Tools</div><a href="../../tools/">All tools<small>Free, private, in your browser</small></a><a href="../../prompts/">Prompt library<small>Copy-ready prompts</small></a><a href="../../tools/prompt-builder/">Prompt builder<small>Assemble a strong prompt</small></a><a href="../../tools/token-cost-estimator/">Token &amp; cost estimator<small>Estimate size and spend</small></a><a href="../../tools/ai-roi-calculator/">Time-savings calculator<small>What is AI worth to you?</small></a><a href="../../tools/use-case-prioritizer/">Use-case prioritizer<small>Pick the best AI ideas</small></a><a href="../../tools/ai-policy-generator/">AI use policy generator<small>A starter policy to edit</small></a></div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-btn" type="button" aria-haspopup="true" aria-expanded="false">Learn</button>
+        <div class="menu"><div class="menu-title">Learn</div><a href="../../glossary/">Glossary<small>AI terms in plain English</small></a><a href="../../resources/">Resources<small>Trusted places to learn more</small></a><a href="../../search/">Search<small>Find anything on the site</small></a><a href="../../about/">About<small>What this site is</small></a></div>
+      </div>
+      <a class="nav-search" href="../../search/" aria-label="Search the site" title="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Toggle light / dark theme" title="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span><a href="../#auto">Automation &amp; agents</a><span aria-hidden="true">/</span></nav>
+    <p class="eyebrow">Automation &amp; agents</p>
+    <h1>Scheduled agents: regular work on a timer</h1>
+    <p class="lede">How to run AI tasks on a schedule with no human to start them, and how to design them to be reliable.</p>
+  </div></section>
+<div class="wrap section"><article class="prose guide"><p class="small muted">9 min read</p><p>A scheduled agent runs at set times: every morning, every hour, every Friday. It starts, does a bounded job, delivers a result and stops.</p>
+<h2>Where to run them</h2>
+<ul><li><strong>CI platforms with a schedule trigger,</strong> such as the <code>schedule</code> event with a cron expression in <a href="https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows" target="_blank" rel="noopener noreferrer">GitHub Actions</a>. Good for repository work because the code, secrets and logs are already there.</li><li><strong>Cloud schedulers and serverless functions</strong> from your cloud provider: a timer starts a function or container that calls a model.</li><li><strong>Workflow tools</strong> such as n8n, Zapier or Make, with a schedule trigger and an AI step. Good for non-developers.</li><li><strong>Agent products with built-in scheduling.</strong> Many AI coding and assistant tools now offer scheduled or recurring tasks. Check your tool’s documentation for what is supported and where it runs.</li><li><strong>A plain server or laptop with cron</strong> for personal use. Simple, but it only runs when the machine is on.</li></ul>
+<h2>A cron cheat sheet</h2>
+<ul><li><code>0 7 * * 1-5</code>: 7:00 on weekdays</li><li><code>*/15 * * * *</code>: every 15 minutes</li><li><code>0 6 * * 1</code>: Mondays at 6:00</li><li><code>0 0 1 * *</code>: first day of each month at midnight</li></ul>
+<p>Cron schedules are often in UTC. Confirm the time zone, and avoid scheduling many jobs on the hour.</p>
+<h2>Design checklist</h2>
+<ol><li><strong>One clear job.</strong> “Every weekday, summarize new issues and post a digest.”</li><li><strong>Idempotent.</strong> Running twice must not double-send or double-change. Record what you have processed.</li><li><strong>Bounded.</strong> Limit time, tokens, number of items and number of actions per run.</li><li><strong>Output somewhere reviewable:</strong> a pull request, a draft, a ticket comment, a message to a channel.</li><li><strong>Least privilege.</strong> Read-only by default. Grant write access only to the exact place it must write.</li><li><strong>Observable.</strong> Log inputs, decisions, actions and cost. Alert on failure and on silence.</li><li><strong>Fail safe.</strong> If something looks wrong, stop and report rather than guess.</li><li><strong>Owner and kill switch.</strong> A named person and a one-step way to pause it.</li></ol>
+<h2>Example: a weekday dependency review</h2>
+<div class="prompt-block"><pre>You are a scheduled maintenance agent for this repository. Each run: 1) list outdated dependencies and open security advisories; 2) for each, read the release notes and classify the upgrade as patch, minor or major with breaking-change risk; 3) for low-risk updates, prepare one pull request per update with test results; 4) for others, open or update a single issue summarizing what needs a human decision. Do not merge anything. Do not touch more than 5 dependencies per run. If tests fail, include the failure summary in the pull request and stop. End with a short run report.</pre><button class="btn btn-sm btn-ghost" type="button" data-copy>Copy prompt</button></div>
+<div class="callout tip"><strong>Tip</strong><p>Add a “nothing to do” path. Scheduled agents should exit quietly when there is no work instead of producing noise.</p></div><nav class="guide-nav" aria-label="More guides"><a href="../automation-with-ai-agents/">← Automating work with AI: from prompts to autonomous agents</a><a href="../event-driven-agents/">Event-driven agents: work that starts when something happens →</a></nav><p class="note">Educational information only. Tools and AI products change quickly, so verify details that matter and use your own judgment. Nothing here is legal, financial, medical or other professional advice.</p></article></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">AI</span>MTW AI</a>
+        <p class="tag">Practical guidance, tools and playbooks for working with AI and getting more done, at home and at work.</p>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul><li><a href="../../start/">Start here</a></li><li><a href="../../guides/#start">Foundations</a></li><li><a href="../../guides/#personal">Personal life</a></li><li><a href="../../guides/#business">Work &amp; business</a></li><li><a href="../../guides/#dev">Software development</a></li><li><a href="../../guides/#arch">Architecture</a></li><li><a href="../../guides/#auto">Automation &amp; agents</a></li><li><a href="../../guides/#safety">Safety &amp; ethics</a></li></ul>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul><li><a href="../../prompts/">Prompt library</a></li><li><a href="../../tools/prompt-builder/">Prompt builder</a></li><li><a href="../../tools/token-cost-estimator/">Token &amp; cost estimator</a></li><li><a href="../../tools/ai-roi-calculator/">Time-savings calculator</a></li><li><a href="../../tools/use-case-prioritizer/">Use-case prioritizer</a></li><li><a href="../../tools/ai-policy-generator/">AI use policy generator</a></li></ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul><li><a href="../../glossary/">Glossary</a></li><li><a href="../../resources/">Resources</a></li><li><a href="../../search/">Search</a></li><li><a href="../../about/">About</a></li><li><a href="https://michaelwolfgang.com/" target="_blank" rel="noopener noreferrer">Michael Wolfgang ↗</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Michael Wolfgang. General information only, not professional advice. AI tools change quickly, so check current features, pricing and terms.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/site.js"></script>
+
+</body>
+</html>
