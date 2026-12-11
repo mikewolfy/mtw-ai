@@ -1,0 +1,12 @@
+{
+  "name": "mtw-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MTW AI: guidance, tools and information for working with AI and being more productive.",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && python3 -m http.server 8080 --directory docs"
+  },
+  "engines": { "node": ">=20" }
+}
